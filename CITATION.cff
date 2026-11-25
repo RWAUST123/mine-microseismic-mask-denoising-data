@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this dataset when using the study data."
+type: dataset
+title: "Mine microseismic denoising: synthetic and field supporting data"
+version: 1.0.0
+date-released: 2026-11-25
+authors:
+  - family-names: Wang
+    given-names: Rui
+  - family-names: Li
+    given-names: Nan
+    email: linan@cumt.edu.cn
+  - family-names: Wang
+    given-names: Enyuan
+  - family-names: Li
+    given-names: Junjie
+  - family-names: Wang
+    given-names: Xiaoran
+  - family-names: Zhu
+    given-names: Ziyang
