@@ -22,7 +22,7 @@ The first test processes three synthetic records from examples/example.npz, prin
 
 ## Synthetic reconstruction and evaluation
 
-Extract evaluation_data.zip from the [v1.0.0 data release](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v1.0.0) into data/ so that data/synthetic/synthetic_test.npz and data/synthetic/test_metadata.json exist. The archive SHA-256 is 42b64d2e28f58a7a7185d4e84b27602ddddbf298047550e801049fa323b57dac. The same release supplies the training curves and synthetic_training_validation.zip.
+Extract evaluation_data.zip from the [v2.0.0 data release](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v2.0.0) into data/ so that data/synthetic/synthetic_test.npz and data/synthetic/test_metadata.json exist. The archive SHA-256 is 42b64d2e28f58a7a7185d4e84b27602ddddbf298047550e801049fa323b57dac. The same release supplies the training curves and synthetic_training_validation.zip.
 
     python src/reproduce.py --data data --device cuda --output predictions.npy
 
@@ -30,7 +30,7 @@ Use --device cpu for CPU inference. The destination must be a new file. The prog
 
 * Tables 3 and 5. Read the five columns as MSE, waveform correlation, SNR improvement in dB, median relative peak-amplitude error in percent and post-peak MSE. Multiply MSE and post-peak MSE by 1000 for the displayed values. Post-peak samples are more than 80 ms beyond the reference peak and at least 1% of its amplitude. The regional mean omits empty regions.
 * Table 6. The last six lines give the direct and full models under three noise conditions. MSE and post-peak MSE are already multiplied by 1000.
-* Table 4 and Figs. 8–9. Use the accompanying field_data folder with its own README, analysis scripts and 50 multichannel records. The original field examples in the v1.0.0 archive have different coverage. No field statistics are computed from those examples here.
+* Table 4 and Figs. 8–9. Use the accompanying field_data folder with its own README, analysis scripts and 50 multichannel records. The same files are available in [Field_data.zip](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/download/v2.0.0/Field_data.zip). The field examples inside evaluation_data.zip are from an earlier analysis.
 * Table 7 and Fig. 12. Run python evaluation/paired_picks.py for a standalone check of the paired timing analysis. Add --export paired to write the coordinates of the paired errors and their empirical cumulative distributions in a new directory. The quick start also prints Table 7. The rows in evaluation/timing_errors_ms.npy are 300 original traces, with six columns in this order: raw, band-pass, stationary wavelet, DeepDenoiser, CDiffSD and proposed. Entries are signed millisecond errors, with NaN for a missing pick. For the paired analysis all six picks must fall within 500 ms of the manual arrival. Settings were selected on the proposed outputs from the same events. The derived errors support recalculation of paired statistics. This release contains neither raw long records nor manual annotation files.
 
 ## Process new records

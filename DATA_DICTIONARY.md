@@ -6,9 +6,9 @@ For Table 4 and Figs. 8–9 use [field_data](field_data/README.md). The two site
 
 For Table 7 and Fig. 12 use evaluation/timing_errors_ms.npy. This independent arrival study provides signed timing errors in milliseconds for 300 traces and six inputs. See [the analysis guide](docs/REPRODUCTION.md) for the column order and paired inclusion criterion.
 
-## Archived synthetic data and earlier examples (v1.0.0)
+## Archived synthetic data and earlier examples (v2.0.0)
 
-The following sections describe the original [training and evaluation archives](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v1.0.0). Their synthetic data and training histories support the current analyses. The original field examples have different coverage from the current field comparison.
+The following sections describe the original [training and evaluation archives](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v2.0.0). Their synthetic data and training histories support the current analyses. The field examples inside evaluation_data.zip are from an earlier analysis. Use Field_data.zip for the 50 records in Table 4 and Figs. 8–9.
 
 All NPZ arrays are numeric. Waveform arrays use rows for individual windows and columns for time samples. Time is `np.arange(1024) / 1024` seconds. JSON metadata follow the corresponding array-row order.
 
@@ -34,7 +34,7 @@ Waveforms share the observed-input peak normalization. Targets and clean referen
 
 `synthetic/test_metadata.json` describes the test windows. `synthetic/metrics_summary.csv` provides summary results. MSE, WCC, and SNRI are arithmetic means across test windows; peak-amplitude error is a median. The post-peak region contains reference samples above 1% of the absolute peak occurring more than 80 ms after that peak. `synthetic/background_decomposition.npz` contains the periodic-background decomposition example.
 
-## Historical field examples in the v1.0.0 evaluation archive
+## Earlier field examples in evaluation_data.zip
 
 `field/analysis_windows_and_predictions.npz` uses prefixes `excavation` and `fracturing`. These identify Shanxi roadway excavation and Shaanxi roof hydraulic fracturing. The arrays contain 312 and 108 channel windows, respectively. Twelve consecutive rows belong to one record, ordered by channel. Inputs and outputs use the same time axis and normalization.
 
