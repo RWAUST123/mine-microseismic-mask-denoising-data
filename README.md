@@ -1,47 +1,32 @@
-# Mine microseismic denoising data
+# Learning structured log-odds corrections for waveform-preserving denoising of mine microseismic signals
 
-Supporting data for **Background-guided time-frequency masking for denoising and waveform preservation of mine microseismic signals**.
+Rui Wang, Nan Li, Enyuan Wang, Junjie Li, Xiaoran Wang and Ziyang Zhu
 
-Authors: Rui Wang, Nan Li, Enyuan Wang, Junjie Li, Xiaoran Wang, and Ziyang Zhu.
-Corresponding author: Nan Li (linan@cumt.edu.cn).
+This repository contains the Python implementation, trained network and analysis data for denoising mine microseismic waveforms. A harmonic estimate of the periodic background and a residual power reference guide two learned log-odds corrections. Local phase and power measurements refine the estimates.
 
-## Download
+## Run a first example
 
-The fixed study datasets are provided as two downloadable files in [Release v1.0.0](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v1.0.0):
+Download [v2.0.0](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v2.0.0) or clone this repository. Use Python 3.13 in a fresh virtual environment. Run the following commands from the repository root.
 
-| Release asset | Contents |
+    python -m pip install -r requirements.txt
+    python src/reproduce.py
+    python evaluation/paired_picks.py
+
+The first script denoises three synthetic traces on the CPU and checks their predictions against the archived results. It also prints the timing metrics. The second script independently checks the paired arrival counts. The examples run offline once dependencies are installed.
+
+## Reproduce the study
+
+| Analysis | Inputs and instructions |
 | --- | --- |
-| `evaluation_data.zip` | Synthetic test waveforms and clean references, frozen predictions, two-site field analysis windows and predictions, metrics, metadata, and training curves |
-| `synthetic_training_validation.zip` | The 7,000 training and 2,000 validation inputs, latent reference waveforms, fixed monitoring targets, noise parameters, and generation metadata |
+| Training and inference | [User guide](docs/REPRODUCTION.md), [source](src), [model weights](models/weights.pt) and [example](examples/example.npz) |
+| Synthetic tests and ablations (Tables 3, 5 and 6) | [Evaluation archive](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/download/v1.0.0/evaluation_data.zip) and [reference results](evaluation/expected_results.txt) for 600 test records |
+| Field comparison (Table 4 and Figs. 8–9) | [Current field data and scripts](field_data/README.md) for 25 excavation and 25 roof-fracturing records, each with 12 channels |
+| P-wave arrival times (Table 7 and Fig. 12) | [Paired evaluation](evaluation/paired_picks.py) and derived signed errors from an independent set of 300 traces, of which 259 meet the common 500 ms criterion |
 
-The synthetic test set contains 600 independent one-second windows. The field data comprise 26 twelve-channel roadway-excavation records and 9 twelve-channel roof-hydraulic-fracturing records. The field archive contains the processed windows analyzed in the study. Field acquisition used 4,000 Hz; the common analysis grid is 1,024 Hz, with 1,024 samples per window.
+For the training and validation inputs, see the [7,000 training and 2,000 validation records](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/download/v1.0.0/synthetic_training_validation.zip). The [data dictionary](DATA_DICTIONARY.md) describes the arrays. Use the **v2.0.0 field data** for the current spectral results. The original [v1.0.0 release](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v1.0.0) preserves the earlier field examples and the synthetic archives.
 
-See `DATA_DICTIONARY.md` for array meanings, normalization, and aggregation. SHA-256 checksums for both archives are listed in `SHA256SUMS.txt`.
+## License and attribution
 
-## Reading the data
+The [MIT License](LICENSE) applies to the original Python source code in this repository. It does not cover the trained weights, waveform datasets, numerical results or figures. No additional license for these materials is granted here. Third-party dependencies retain their own licenses.
 
-Extract the downloaded archives, then load an NPZ file with NumPy:
-
-```python
-import numpy as np
-with np.load("synthetic/synthetic_test.npz", allow_pickle=False) as data:
-    noisy_input = data["input"]
-    clean_reference = data["clean"]
-    denoised = data["proposed"]
-```
-
-NPZ files contain numeric arrays and can be read without PyTorch or pickle.
-
-## Training and evaluation
-
-Training used paired synthetic noisy views of a shared latent event. A fresh, independently corrupted target was generated for each training batch. The published `monitoring_target` is the average of 16 independent noisy views used for fixed training/validation loss monitoring. Published clean waveforms support simulation and evaluation; they are not clean-label loss targets for the proposed method. The archive retains the frozen inputs and monitoring arrays, rather than every transient target drawn during training.
-
-Field data have no clean reference. Their reported metrics describe background suppression and changes in event amplitudes and waveform correlation relative to the measured input.
-
-## Code and model weights
-
-Implementation code and trained model weights are available from the corresponding author upon reasonable request. This release deposits the study data.
-
-## Citation
-
-Use the accompanying `CITATION.cff` to cite this dataset. The manuscript is being prepared for submission to *Natural Resources Research*.
+[Citation metadata](CITATION.cff) identify this software version. For code questions, contact Rui Wang (TB24020030A41@cumt.edu.cn). For manuscript correspondence, contact Nan Li (linan@cumt.edu.cn).

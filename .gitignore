@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+work/
+smoke/
+paired/
+predictions.npy
+clean_estimates.npy
+data/
+.DS_Store

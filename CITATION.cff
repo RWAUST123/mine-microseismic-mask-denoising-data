@@ -1,9 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite this dataset when using the study data."
-type: dataset
-title: "Mine microseismic denoising: synthetic and field supporting data"
-version: 1.0.0
-date-released: 2026-11-25
+message: "Please cite this version if you use the software."
+type: software
+title: "Learning structured log-odds corrections for waveform-preserving denoising of mine microseismic signals"
+version: 2.0.0
+date-released: 2026-12-24
+repository-code: "https://github.com/RWAUST123/mine-microseismic-mask-denoising-data"
+url: "https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v2.0.0"
+license: MIT
 authors:
   - family-names: Wang
     given-names: Rui
