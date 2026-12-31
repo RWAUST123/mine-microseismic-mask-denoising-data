@@ -1,14 +1,14 @@
 # Data dictionary
 
-## Current field and picking data (v2.0.0)
+## Learning structured log-odds corrections for waveform-preserving denoising of mine microseismic signals
+
+### Field and picking data (v2.0.0)
 
 For Table 4 and Figs. 8–9 use [field_data](field_data/README.md). The two sites each contribute 25 synchronized 12-channel records. The arrays are already in the input amplitude units. See the field guide for row order, signal keys and window definitions.
 
-For Table 7 and Fig. 12 use evaluation/timing_errors_ms.npy. This independent arrival study provides signed timing errors in milliseconds for 300 traces and six inputs. See [the analysis guide](docs/REPRODUCTION.md) for the column order and paired inclusion criterion.
+For Table 7 and Fig. 12 use evaluation/timing_errors_ms.npy. The arrival study provides signed timing errors in milliseconds for 300 traces and six inputs. See [the analysis guide](docs/REPRODUCTION.md) for the column order and paired inclusion criterion.
 
-## Archived synthetic data and earlier examples (v2.0.0)
-
-The following sections describe the original [training and evaluation archives](https://github.com/RWAUST123/mine-microseismic-mask-denoising-data/releases/tag/v2.0.0). Their synthetic data and training histories support the current analyses. The field examples inside evaluation_data.zip are from an earlier analysis. Use Field_data.zip for the 50 records in Table 4 and Figs. 8–9.
+## Synthetic data in v2.0.0
 
 All NPZ arrays are numeric. Waveform arrays use rows for individual windows and columns for time samples. Time is `np.arange(1024) / 1024` seconds. JSON metadata follow the corresponding array-row order.
 
@@ -34,14 +34,6 @@ Waveforms share the observed-input peak normalization. Targets and clean referen
 
 `synthetic/test_metadata.json` describes the test windows. `synthetic/metrics_summary.csv` provides summary results. MSE, WCC, and SNRI are arithmetic means across test windows; peak-amplitude error is a median. The post-peak region contains reference samples above 1% of the absolute peak occurring more than 80 ms after that peak. `synthetic/background_decomposition.npz` contains the periodic-background decomposition example.
 
-## Earlier field examples in evaluation_data.zip
+## Synthetic training and optimization curves
 
-`field/analysis_windows_and_predictions.npz` uses prefixes `excavation` and `fracturing`. These identify Shanxi roadway excavation and Shaanxi roof hydraulic fracturing. The arrays contain 312 and 108 channel windows, respectively. Twelve consecutive rows belong to one record, ordered by channel. Inputs and outputs use the same time axis and normalization.
-
-Arrays ending in `_input` are measured analysis inputs. The method suffixes are defined in `field/metadata.json`. Arrays ending in `_scale` retain each input's peak amplitude before normalization. Multiplying an input or its denoised output by this scale restores the original input amplitude units. These data do not establish a calibrated physical velocity unit.
-
-`field/record_metrics.csv` gives channel-median results for each record. Site summaries use medians across records. The background interval is [0, 0.15) s and the activity interval is [0.3, 0.7) s. The metrics compare denoised outputs with measured inputs, without assuming a clean field reference.
-
-## Evaluation archive: training curves
-
-`training_curves/Proposed.csv`, `DeepDenoiser.csv`, and `CDiffSD.csv` retain optimization histories. `UAM_synthetic_mean.csv` and `UAM_fracturing_mean.csv` give mean per-window UAM optimization curves for the indicated datasets.
+`training_curves/Proposed.csv`, `DeepDenoiser.csv` and `CDiffSD.csv` contain training histories. `UAM_synthetic_mean.csv` contains the average UAM optimization curve for the synthetic windows.
